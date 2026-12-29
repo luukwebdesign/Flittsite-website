@@ -1,0 +1,49 @@
+{
+  "seo": {
+    "title": "Flitssite — Websites & Hosting voor kleine bedrijven",
+    "description": "Snelle, mobielvriendelijke websites voor kleine bedrijven. Eenvoudig zelf aan te passen, inclusief basis hosting en directe communicatie."
+  },
+  "media": {
+    "logo": "/assets/logo-flitssite.png",
+    "hero_image": ""
+  },
+  "hero": {
+    "eyebrow": "Websites & Hosting",
+    "heading": "Snelle, mobielvriendelijke websites voor kleine bedrijven.",
+    "lead": "Geen ingewikkeld bureaugedoe, wel een strakke site die je achteraf zelf kunt bijhouden. Direct contact met de maker, van eerste opzet tot livegang.",
+    "cta_primary_text": "Vraag een website aan",
+    "cta_secondary_text": "Bekijk portfolio",
+    "highlights": [
+      "Duidelijke opbouw gericht op bezoekers die contact willen opnemen.",
+      "Zelf teksten of foto’s aanpassen zonder telkens een factuur te krijgen.",
+      "Korte lijnen: je schakelt direct zonder tussenlagen."
+    ]
+  },
+  "portfolio": {
+    "url": "[PORTFOLIO_URL]",
+    "items": [
+      {
+        "tag": "Lokale dienstverlening",
+        "title": "One-page bedrijfswebsite",
+        "description": "Heldere diensten, directe contactknoppen en mobiele focus.",
+        "image": ""
+      },
+      {
+        "tag": "CMS-beheer",
+        "title": "Zelf bewerkbare site",
+        "description": "Ontworpen zodat het team zelf updates kan plaatsen.",
+        "image": ""
+      },
+      {
+        "tag": "Snel & licht",
+        "title": "Landingspagina met formulier",
+        "description": "Gericht op aanvragen zonder zware plugins.",
+        "image": ""
+      }
+    ]
+  },
+  "contact": {
+    "email": "ldelooff.webdesign@gmail.com",
+    "endpoint_url": "[CONTACT_ENDPOINT_URL]"
+  }
+}

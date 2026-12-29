@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: JOUW_GITHUB_GEBRUIKERSNAAM/flitssite-website
+  branch: main
+  # Bij Netlify met GitHub OAuth / proxy kun je hier eventueel base_url instellen
+  # base_url: https://jouw-auth-proxy.example.com
+
+locale: nl
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+collections:
+  - name: "paginas"
+    label: "Pagina's"
+    files:
+      - name: "home"
+        label: "Homepage & afbeeldingen"
+        file: "content/home.json"
+        format: "json"
+        fields:
+          - label: "SEO & Meta"
+            name: "seo"
+            widget: "object"
+            fields:
+              - { label: "Titel", name: "title", widget: "string" }
+              - { label: "Beschrijving", name: "description", widget: "text" }
+
+          - label: "Branding & afbeeldingen"
+            name: "media"
+            widget: "object"
+            fields:
+              - { label: "Logo (header & footer)", name: "logo", widget: "image", default: "/assets/logo-flitssite.png" }
+              - { label: "Hero afbeelding (optioneel)", name: "hero_image", widget: "image", required: false }
+
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Eyebrow", name: "eyebrow", widget: "string" }
+              - { label: "Hoofdtitel (H1)", name: "heading", widget: "string" }
+              - { label: "Leadtekst", name: "lead", widget: "text" }
+              - { label: "Primaire knoptekst", name: "cta_primary_text", widget: "string" }
+              - { label: "Secundaire knoptekst", name: "cta_secondary_text", widget: "string" }
+              - label: "Kernpunten", name: "highlights", widget: "list", field: { label: "Punt", name: "item", widget: "string" }
+
+          - label: "Portfolio"
+            name: "portfolio"
+            widget: "object"
+            fields:
+              - { label: "Portfolio URL", name: "url", widget: "string" }
+              - label: "Kaarten", name: "items", widget: "list", fields:
+                  - { label: "Tag", name: "tag", widget: "string" }
+                  - { label: "Titel", name: "title", widget: "string" }
+                  - { label: "Omschrijving", name: "description", widget: "text" }
+                  - { label: "Afbeelding (optioneel)", name: "image", widget: "image", required: false }
+
+          - label: "Contact"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "E-mailadres", name: "email", widget: "string" }
+              - { label: "Formulier endpoint URL", name: "endpoint_url", widget: "string", required: false }
