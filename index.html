@@ -97,10 +97,13 @@
     }
 
     .brand img {
-      height: 64px;
-      width: auto;
-      aspect-ratio: 804 / 536;
-      object-fit: contain;
+      /* Het logobestand is vierkant met veel witruimte: 'cover' snijdt die boven en onder weg */
+      width: 260px;
+      max-width: none;
+      height: auto;
+      aspect-ratio: 1024 / 240;
+      object-fit: cover;
+      margin-inline: -26px; /* witruimte links en rechts in het bestand (10%) */
       mix-blend-mode: multiply;
     }
 
@@ -141,6 +144,11 @@
     @media (max-width: 780px) {
       .nav-links li:not(:last-child) {
         display: none;
+      }
+
+      .brand img {
+        width: 200px;
+        margin-inline: -20px;
       }
     }
 
@@ -644,19 +652,24 @@
 
     .footer-brand {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 1rem;
     }
 
     .footer-logo-wrap {
       background: var(--cream);
-      padding: 0.4rem 0.7rem;
+      padding: 0.5rem 0;
       border-radius: var(--radius-sm);
+      flex-shrink: 0;
     }
 
     .footer-logo-wrap img {
-      height: 36px;
-      width: auto;
+      width: 240px;
+      height: auto;
+      aspect-ratio: 1024 / 240;
+      object-fit: cover;
+      mix-blend-mode: multiply;
     }
 
     .footer-links {
@@ -755,8 +768,8 @@
           id="header-logo"
           src="assets/logo-flitssite.png"
           alt="Flitssite — Websites & Hosting logo"
-          width="804"
-          height="536"
+          width="1024"
+          height="1024"
         />
       </a>
       <nav aria-label="Hoofdnavigatie">
