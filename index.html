@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flitssite — Websites &amp; Hosting voor kleine bedrijven</title>
+  <meta
+    name="description"
+    content="Snelle, mobielvriendelijke websites voor kleine bedrijven. Eenvoudig zelf aan te passen, inclusief basis hosting en directe communicatie."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --forest: #1a3a2b;
+      --terracotta: #d96b43;
+      --terracotta-dark: #bc5733;
+      --sand: #e8dfd0;
+      --cream: #faf7f0;
+      --bg: #faf7f0;
+      --surface: #e8dfd0;
+      --surface-tint: rgba(217, 107, 67, 0.14);
+      --text: #222222;
+      --muted: #4b5650;
+      --border: rgba(26, 58, 43, 0.16);
+      --focus: rgba(217, 107, 67, 0.28);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --container: 1120px;
+      --shadow-sm: 0 4px 16px rgba(26, 58, 43, 0.06);
+      --shadow-md: 0 14px 36px rgba(26, 58, 43, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header / Navigatie */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 64px;
+      width: auto;
+      aspect-ratio: 804 / 536;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--forest);
+    }
+
+    .nav-links a.nav-cta {
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius-sm);
+      background: var(--forest);
+      color: var(--cream);
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-cta:hover {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links li:not(:last-child) {
+        display: none;
+      }
+    }
+
+    /* Knoppen */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta) 0%, var(--terracotta-dark) 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(217, 107, 67, 0.24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(217, 107, 67, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--cream);
+      color: var(--forest);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--forest);
+      background: var(--sand);
+    }
+
+    /* Secties */
+    section {
+      padding: clamp(4rem, 7vw, 6.25rem) 0;
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 2.25rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--terracotta-dark);
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--forest), var(--terracotta));
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--forest);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4.8vw, 3.6rem);
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.3rem);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(1.03rem, 1.5vw, 1.18rem);
+      margin: 1.15rem 0 0;
+    }
+
+    /* 1. Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(4.2rem, 8vw, 6.75rem) 0;
+      background:
+        radial-gradient(900px 420px at 85% 10%, rgba(217, 107, 67, 0.14), transparent 60%),
+        radial-gradient(700px 380px at 15% 0%, rgba(26, 58, 43, 0.09), transparent 60%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    .hero-panel {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 1rem;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .hero-list li {
+      display: flex;
+      gap: 0.7rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 0.42rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--forest), var(--terracotta));
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 2. Wat je krijgt */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(217, 107, 67, 0.45);
+    }
+
+    .card-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--surface-tint);
+      color: var(--terracotta-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      margin: 0.55rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 3. Portfolio */
+    .portfolio-band {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .portfolio-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3.5vw, 2.5rem);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .portfolio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .portfolio-previews {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .preview-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      background: var(--sand);
+    }
+
+    .preview-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--terracotta-dark);
+      background: var(--surface-tint);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .preview-item p {
+      margin: 0.35rem 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .portfolio-previews {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 4. FAQ */
+    .faq-list {
+      max-width: 820px;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    details {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0 1.25rem;
+      transition: border-color 0.15s ease;
+    }
+
+    details[open] {
+      border-color: rgba(217, 107, 67, 0.5);
+      box-shadow: var(--shadow-sm);
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1.1rem 0;
+      font-weight: 600;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--terracotta-dark);
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 0 0 1.2rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .faq-body p {
+      margin: 0;
+    }
+
+    /* 5. Contactformulier */
+    .contact-band {
+      background: var(--sand);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .contact-note {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-top: 1.25rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .contact-note a {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    form {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 4px var(--focus);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .checkbox-field {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .checkbox-field input {
+      margin-top: 0.25rem;
+      accent-color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .checkbox-field button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--terracotta-dark);
+      font: inherit;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .form-status {
+      display: none;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .form-status.is-visible {
+      display: block;
+    }
+
+    .form-status.success {
+      background: #eaf7f0;
+      color: #125634;
+      border: 1px solid #b8e3cb;
+    }
+
+    .form-status.error {
+      background: #fff0f0;
+      color: #8b1e1e;
+      border: 1px solid #f2c2c2;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 6. Footer */
+    footer {
+      background: var(--forest);
+      color: var(--sand);
+      padding: 3rem 0 2.25rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(232, 223, 208, 0.2);
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-logo-wrap {
+      background: var(--cream);
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .footer-logo-wrap img {
+      height: 36px;
+      width: auto;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: var(--sand);
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--terracotta);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      font-size: 0.85rem;
+      color: rgba(232, 223, 208, 0.75);
+    }
+
+    /* Juridische Modal */
+    dialog.legal-modal {
+      width: min(740px, calc(100% - 2rem));
+      max-height: 85vh;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      background: var(--cream);
+      color: var(--text);
+      box-shadow: 0 24px 64px rgba(26, 58, 43, 0.25);
+    }
+
+    dialog::backdrop {
+      background: rgba(26, 58, 43, 0.55);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.5rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sand);
+      color: var(--forest);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Flitssite — Websites & Hosting">
+        <img
+          id="header-logo"
+          src="assets/logo-flitssite.png"
+          alt="Flitssite — Websites & Hosting logo"
+          width="804"
+          height="536"
+        />
+      </a>
+      <nav aria-label="Hoofdnavigatie">
+        <ul class="nav-links">
+          <li><a href="#wat-je-krijgt">Wat je krijgt</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="nav-cta" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Websites &amp; Hosting</span>
+          <h1 id="hero-heading">Snelle, mobielvriendelijke websites voor kleine bedrijven.</h1>
+          <p class="lead" id="hero-lead">
+            Geen ingewikkeld bureaugedoe, wel een strakke site die je achteraf zelf kunt bijhouden.
+            Direct contact met de maker, van eerste opzet tot livegang.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Vraag een website aan</a>
+            <a class="btn btn-secondary" href="#portfolio">Bekijk portfolio</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Kernpunten">
+          <div class="hero-panel-title">In het kort</div>
+          <ul class="hero-list">
+            <li><span class="dot" aria-hidden="true"></span><span>Duidelijke opbouw gericht op bezoekers die contact willen opnemen.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Zelf teksten of foto’s aanpassen zonder telkens een factuur te krijgen.</span></li>
+            <li><span class="dot" aria-hidden="true"></span><span>Korte lijnen: je schakelt direct zonder tussenlagen.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Kort wat je krijgt -->
+    <section id="wat-je-krijgt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Wat je krijgt</span>
+          <h2>Alles wat een klein bedrijf nodig heeft, niets overbodigs.</h2>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-badge">01</div>
+            <h3>Maatwerk ontwerp</h3>
+            <p>Een verzorgde, snelle en mobielvriendelijke website die past bij jouw bedrijf en doelgroep.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">02</div>
+            <h3>Eenvoudig zelf bij te houden</h3>
+            <p>Pas prijzen, openingstijden of nieuws zelf aan via een overzichtelijk CMS of beheerplek.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">03</div>
+            <h3>Basis hosting &amp; contact</h3>
+            <p>Netjes opgeleverd met basis hosting, SSL-certificaat en een werkend contactformulier.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-badge">04</div>
+            <h3>Heldere communicatie</h3>
+            <p>Korte lijnen, eerlijke verwachtingen en snelle terugkoppeling tijdens het hele traject.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Portfolio -->
+    <section id="portfolio" class="portfolio-band">
+      <div class="container">
+        <div class="portfolio-box">
+          <div class="portfolio-top">
+            <div class="section-head" style="margin-bottom: 0;">
+              <span class="eyebrow">Portfolio</span>
+              <h2>Bekijk eerdere opleveringen en concepten.</h2>
+              <p class="lead">
+                Een overzicht van compacte websites voor lokale dienstverleners en ondernemers.
+              </p>
+            </div>
+            <a class="btn btn-primary" href="[PORTFOLIO_URL]" target="_blank" rel="noopener noreferrer">
+              Open portfolio
+            </a>
+          </div>
+
+          <div class="portfolio-previews" id="portfolio-items" aria-label="Voorbeeldlabels">
+            <div class="preview-item">
+              <span class="preview-tag">Lokale dienstverlening</span>
+              <h3>One-page bedrijfswebsite</h3>
+              <p>Heldere diensten, directe contactknoppen en mobiele focus.</p>
+            </div>
+            <div class="preview-item">
+              <span class="preview-tag">CMS-beheer</span>
+              <h3>Zelf bewerkbare site</h3>
+              <p>Ontworpen zodat het team zelf updates kan plaatsen.</p>
+            </div>
+            <div class="preview-item">
+              <span class="preview-tag">Snel &amp; licht</span>
+              <h3>Landingspagina met formulier</h3>
+              <p>Gericht op aanvragen zonder zware plugins.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Veelgestelde vragen</span>
+          <h2>Praktische antwoorden voor je start.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Wat is de gemiddelde doorlooptijd?</summary>
+            <div class="faq-body">
+              <p>Zodra je teksten, logo en eventuele foto’s compleet zijn, staat een compacte website meestal binnen enkele dagen tot een paar weken klaar. De exacte planning stemmen we vooraf af.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Wat moet ik als klant aanleveren?</summary>
+            <div class="faq-body">
+              <p>Je bedrijfsgegevens, een korte omschrijving van je diensten, je logo (indien aanwezig) en eventuele foto’s. Heb je nog geen complete teksten? Dan denken we mee over een logische eerste opzet.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Kan ik zelf teksten en foto’s aanpassen?</summary>
+            <div class="faq-body">
+              <p>Ja. Bij oplevering richten we het zo in dat je dagelijkse aanpassingen zelf kunt doen zonder code te hoeven schrijven.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Hoe zit het met domeinnaam en hosting?</summary>
+            <div class="faq-body">
+              <p>Basis hosting en oplevering kunnen we meenemen of koppelen aan je bestaande domeinnaam. Je houdt altijd zelf overzicht over je eigen domein.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Wat als ik na oplevering wijzigingen wil?</summary>
+            <div class="faq-body">
+              <p>Kleine updates doe je zelf. Voor grotere uitbreidingen, nieuwe pagina’s of technische hulp stuur je gewoon een bericht en spreken we vooraf af wat er nodig is.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Hoe neem ik het snelst contact op?</summary>
+            <div class="faq-body">
+              <p>Vul het contactformulier hieronder in met een korte omschrijving van je vraag, of mail direct naar <a href="mailto:ldelooff.webdesign@gmail.com">ldelooff.webdesign@gmail.com</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contactformulier -->
+    <section id="contact" class="contact-band">
+      <div class="container contact-grid">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Klaar om je site te bespreken?</h2>
+          <p class="lead">
+            Stuur een kort bericht over wat je zoekt. Je krijgt een eerlijke reactie zonder verplicht verkooppraatje.
+          </p>
+          <div class="contact-note">
+            Liever direct mailen? Stuur je bericht naar<br />
+            <a id="contact-email-link" href="mailto:ldelooff.webdesign@gmail.com">ldelooff.webdesign@gmail.com</a>
+          </div>
+        </div>
+
+        <form id="contact-form" action="[CONTACT_ENDPOINT_URL]" method="POST" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="naam">Naam *</label>
+              <input id="naam" name="naam" type="text" required autocomplete="name" placeholder="Jouw naam" />
+            </div>
+            <div class="field">
+              <label for="bedrijf">Bedrijfsnaam *</label>
+              <input id="bedrijf" name="bedrijf" type="text" required autocomplete="organization" placeholder="Bijv. Bakkerij De Hoek" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">E-mailadres *</label>
+              <input id="email" name="email" type="email" required autocomplete="email" placeholder="naam@bedrijf.nl" />
+            </div>
+            <div class="field">
+              <label for="website">Huidige site of portfolio (optioneel)</label>
+              <input id="website" name="website" type="url" inputmode="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="bericht">Kort bericht *</label>
+            <textarea
+              id="bericht"
+              name="bericht"
+              required
+              placeholder="Waarmee kan ik helpen? Denk aan een nieuwe site, vervanging of hosting."
+            ></textarea>
+          </div>
+
+          <label class="checkbox-field">
+            <input id="privacy" name="privacy" type="checkbox" required />
+            <span>
+              Ik ga akkoord met de
+              <button type="button" data-open-legal="privacy">privacyverklaring</button>
+              voor het behandelen van mijn aanvraag. *
+            </span>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Verstuur aanvraag</button>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <img id="footer-logo" src="assets/logo-flitssite.png" alt="Flitssite — Websites & Hosting logo" />
+          </div>
+          <div>
+            <div style="font-weight: 700; color: #fff;">Flitssite — Websites &amp; Hosting</div>
+            <a id="footer-email-link" href="mailto:ldelooff.webdesign@gmail.com" style="font-size: 0.92rem; color: var(--sand);">
+              ldelooff.webdesign@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-links" aria-label="Juridische links">
+          <button type="button" data-open-legal="terms">Algemene voorwaarden</button>
+          <button type="button" data-open-legal="privacy">Privacyverklaring</button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Flitssite — Websites &amp; Hosting</span>
+        <span>Alle rechten voorbehouden</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Juridische Modal -->
+  <dialog id="legal-modal" class="legal-modal" aria-labelledby="legal-title">
+    <div class="modal-header">
+      <h2 id="legal-title" style="font-size: 1.25rem;">Juridische informatie</h2>
+      <button type="button" class="modal-close" id="legal-close" aria-label="Sluiten">&times;</button>
+    </div>
+    <div class="modal-body" id="legal-body"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const legalDocs = {
+        terms: {
+          title: "Algemene voorwaarden — Flitssite",
+          body: [
+            "1. Toepasselijkheid",
+            "Deze voorwaarden gelden voor alle offertes, opdrachten en websites die door Flitssite worden geleverd. Afwijkingen gelden alleen als deze schriftelijk zijn vastgelegd.",
+            "",
+            "2. Pakket en prijs (€ 599)",
+            "Het vaste tarief voor een website bedraagt € 599 (tenzij anders afgesproken). Inbegrepen zijn het ontwerp, de bouw van de website, basis-inrichting en oplevering zoals vooraf besproken. Eventueel meerwerk of losse uitbreidingen na oplevering worden vooraf overlegd.",
+            "",
+            "3. Hosting en domeinnaam (exclusief)",
+            "Hosting en domeinnaamkosten vallen buiten het pakket van € 599. De opdrachtgever blijft zelf verantwoordelijk voor registratie, verlenging, facturatie en eventuele storingen bij de gekozen hosting- of domeinprovider.",
+            "",
+            "4. Aanlevering door opdrachtgever",
+            "De opdrachtgever levert tijdig de benodigde teksten, foto’s, logo’s en overige materialen aan en garandeert dat hierop geen inbreuk op auteursrechten of andere rechten van derden rust. Vertraging in aanlevering kan de oplevering verschuiven.",
+            "",
+            "5. Oplevering en revisies",
+            "Na oplevering krijgt de opdrachtgever een redelijke termijn om de website te controleren en een afgesproken aantal feedbackrondes door te geven.",
+            "",
+            "6. Betaling en eigendom",
+            "Facturen dienen binnen de afgesproken termijn te worden voldaan. Na volledige betaling gaat het gebruiksrecht op de opgeleverde website over naar de opdrachtgever (met uitzondering van licenties van derden of open-source componenten).",
+            "",
+            "7. Aansprakelijkheid",
+            "Flitssite is niet aansprakelijk voor indirecte schade, gevolgschade, omzetverlies of downtime veroorzaakt door derden (zoals hostingpartijen, registrars of externe formulierdiensten). Voor zover wettelijk toegestaan is aansprakelijkheid beperkt tot het factuurbedrag van de betreffende opdracht.",
+            "",
+            "8. Contact",
+            "Vragen over opdrachten of deze voorwaarden kunnen worden gestuurd naar info@flitssite.nl."
+          ].join("\n")
+        },
+        privacy: {
+          title: "Privacyverklaring — Flitssite",
+          body: [
+            "Flitssite verwerkt persoonsgegevens die via het contactformulier of per e-mail worden verstrekt uitsluitend om aanvragen te beantwoorden en offertes of opdrachten uit te voeren.",
+            "",
+            "Gegevens worden niet langer bewaard dan noodzakelijk en niet zonder grond met derden gedeeld (behalve technische verwerkers die nodig zijn voor hosting of formulierafhandeling). Voor vragen of verwijdering kun je mailen naar ldelooff.webdesign@gmail.com."
+          ].join("\n")
+        }
+      };
+
+      const modal = document.getElementById("legal-modal");
+      const modalTitle = document.getElementById("legal-title");
+      const modalBody = document.getElementById("legal-body");
+      const modalClose = document.getElementById("legal-close");
+
+      document.querySelectorAll("[data-open-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-open-legal");
+          const doc = legalDocs[key];
+          if (!doc || !modal) return;
+          modalTitle.textContent = doc.title;
+          modalBody.textContent = doc.body;
+          if (typeof modal.showModal === "function") {
+            modal.showModal();
+          }
+        });
+      });
+
+      if (modalClose && modal) {
+        modalClose.addEventListener("click", () => modal.close());
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.close();
+        });
+      }
+
+      const form = document.getElementById("contact-form");
+      const statusEl = document.getElementById("form-status");
+
+      if (form && statusEl) {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          statusEl.className = "form-status";
+          statusEl.textContent = "";
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const action = form.getAttribute("action") || "";
+          if (!action || action.includes("[CONTACT_ENDPOINT_URL]")) {
+            statusEl.className = "form-status is-visible error";
+            statusEl.textContent = "Formulier-endpoint is nog niet ingesteld. Mail direct naar ldelooff.webdesign@gmail.com.";
+            return;
+          }
+
+          try {
+            const response = await fetch(action, {
+              method: form.method || "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" }
+            });
+
+            if (response.ok) {
+              form.reset();
+              statusEl.className = "form-status is-visible success";
+              statusEl.textContent = "Bedankt! Je aanvraag is verzonden.";
+            } else {
+              statusEl.className = "form-status is-visible error";
+              statusEl.textContent = "Verzenden is niet gelukt. Probeer het later opnieuw of mail direct.";
+            }
+          } catch (_) {
+            statusEl.className = "form-status is-visible error";
+            statusEl.textContent = "Netwerkfout bij het verzenden. Mail direct naar ldelooff.webdesign@gmail.com.";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
